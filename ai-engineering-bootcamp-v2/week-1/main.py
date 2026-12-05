@@ -16,6 +16,13 @@ load_dotenv(_ENV_PATH)
 app = FastAPI()
 client = OpenAI()  # Reads OPENAI_API_KEY from the environment; never hardcode keys.
 
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Liveness check for local runs and Render. Does not call the model."""
+
+    return {"status": "ok"}
+
 # Stage 4 default — strong general model; swap at request time for the live demo.
 DEFAULT_MODEL = "gpt-4o"
 
