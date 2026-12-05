@@ -6,6 +6,7 @@ services:
   - type: web
     name: week-1-ask
     runtime: python
+    plan: free
     rootDir: ai-engineering-bootcamp-v2/week-1
     buildCommand: pip install --upgrade pip && pip install -r requirements.txt
     startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
